@@ -56,14 +56,14 @@ curl -X GET http://localhost:8080/1.0/identifiers/did:nda:testnet:0x86977f96a4f0
 ### Build and Run Locally
 
 ```bash
-docker build -t nda-did-driver .
-docker run -p 8080:8080 -e NDA_API_URL=https://example.com/api/v1/did nda-did-driver
+docker build -t driver-did-nda .
+docker run -p 8080:8080 -e NDA_API_URL=https://example.com/api/v1/did driver-did-nda
 ```
 
 Or use a `.env` file:
 
 ```bash
-docker run -p 8080:8080 --env-file .env nda-did-driver
+docker run -p 8080:8080 --env-file .env driver-did-nda
 ```
 
 Test the container:
@@ -81,20 +81,20 @@ docker login
 
 2. **Tag your image** (replace `yourusername` with your Docker Hub username):
 ```bash
-docker tag nda-did-driver yourusername/nda-did-driver:latest
+docker tag driver-did-nda yourusername/driver-did-nda:latest
 # Optionally tag with a version:
-docker tag nda-did-driver yourusername/nda-did-driver:v1.0.0
+docker tag driver-did-nda yourusername/driver-did-nda:v1.0.0
 ```
 
 3. **Push the image:**
 ```bash
-docker push yourusername/nda-did-driver:latest
-docker push yourusername/nda-did-driver:v1.0.0
+docker push yourusername/driver-did-nda:latest
+docker push yourusername/driver-did-nda:v1.0.0
 ```
 
 4. **Run from Docker Hub:**
 ```bash
-docker run -p 8080:8080 -e NDA_API_URL=https://example.com/api/v1/did yourusername/nda-did-driver:latest
+docker run -p 8080:8080 -e NDA_API_URL=https://example.com/api/v1/did yourusername/driver-did-nda:latest
 ```
 
 ## API Endpoint
@@ -111,4 +111,3 @@ Where:
 * `{full_did_identifier}` is the complete DID identifier (e.g., `did:nda:testnet:0x86977f96a4f0973819d204541b1d9d48424302d9`)
 
 The full URL format is: `https://example.com/api/v1/did/{full_did_identifier}`
-
