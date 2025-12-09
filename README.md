@@ -23,8 +23,8 @@ cp .env.example .env
 Edit `.env` and set your API URL:
 
 ```env
-NDA_API_URL=https://auth-dev.pila.vn/api/v1/did
-# Example full URL: https://auth-dev.pila.vn/api/v1/did/did:nda:testnet:0x86977f96a4f0973819d204541b1d9d48424302d9
+NDA_API_URL=https://example.com/api/v1/did
+# Example full URL: https://example.com/api/v1/did/did:nda:testnet:0x86977f96a4f0973819d204541b1d9d48424302d9
 ```
 
 ## Build and Run (NodeJS - Local Development)
@@ -57,7 +57,7 @@ curl -X GET http://localhost:8080/1.0/identifiers/did:nda:testnet:0x86977f96a4f0
 
 ```bash
 docker build -t nda-did-driver .
-docker run -p 8080:8080 -e NDA_API_URL=https://auth-dev.pila.vn/api/v1/did nda-did-driver
+docker run -p 8080:8080 -e NDA_API_URL=https://example.com/api/v1/did nda-did-driver
 ```
 
 Or use a `.env` file:
@@ -94,7 +94,7 @@ docker push yourusername/nda-did-driver:v1.0.0
 
 4. **Run from Docker Hub:**
 ```bash
-docker run -p 8080:8080 -e NDA_API_URL=https://auth-dev.pila.vn/api/v1/did yourusername/nda-did-driver:latest
+docker run -p 8080:8080 -e NDA_API_URL=https://example.com/api/v1/did yourusername/nda-did-driver:latest
 ```
 
 ## API Endpoint
@@ -107,8 +107,8 @@ The driver calls the following API endpoint to resolve DIDs:
 
 Where:
 
-* `NDA_API_URL` is configured via the `NDA_API_URL` environment variable (default: `https://auth-dev.pila.vn/api/v1/did`)
+* `NDA_API_URL` is configured via the `NDA_API_URL` environment variable (default: `https://example.com/api/v1/did`)
 * `{full_did_identifier}` is the complete DID identifier (e.g., `did:nda:testnet:0x86977f96a4f0973819d204541b1d9d48424302d9`)
 
-The full URL format is: `https://auth-dev.pila.vn/api/v1/did/{full_did_identifier}`
+The full URL format is: `https://example.com/api/v1/did/{full_did_identifier}`
 
