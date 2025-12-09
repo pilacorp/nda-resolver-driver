@@ -1,4 +1,4 @@
-# Universal Resolver Driver: did:nda
+# NDA Resolver Driver: did:nda
 
 This is a [Universal Resolver](https://github.com/decentralized-identity/universal-resolver/) driver for **did:nda** identifiers. The driver resolves did:nda identifiers by making HTTP API calls to the NDA DID resolution service.
 
