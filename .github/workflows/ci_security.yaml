@@ -6,9 +6,9 @@ on:
       - '*'   # Trigger only when a Git tag is pushed (e.g. v1.0.0)
 
 env:
-  IMAGE_NAME: ghcd.io/pilacorp/driver-did-nda
+  IMAGE_NAME: ghcr.io/pilacorp/driver-did-nda
   APP_NAME: dirver-did-nda
-  
+
 jobs:
   build:
     name: Build & Push
