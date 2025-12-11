@@ -44,7 +44,7 @@ jobs:
         uses: docker/build-push-action@v5
         with:
           context: .
-          push: true
+          push: false
           tags: ${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }} 
       
       # --- Trivy scan ---
@@ -74,3 +74,10 @@ jobs:
             echo "🛑 Vulnerabilities found in image scan." >> $GITHUB_STEP_SUMMARY
             exit 1
           fi
+
+      # --- Push + GitOps update ---
+      - name: Push image
+        if: success()
+        run: |
+          docker push ${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }};
+          docker image rm ${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }};          
