@@ -16,7 +16,7 @@
   "private": true,
   "dependencies": {
     "express": "4.19.2",
-    "axios": "^1.6.0",
+    "axios": "^1.15.0",
     "dotenv": "^16.0.0"
   },
   "overrides": {
